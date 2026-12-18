@@ -9,7 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o PizzaFit-Android-Projekt.zip -d src
+      - name: ZIP entpacken
+        run: |
+          ls -la
+          ZIP=$(ls *.zip | head -n 1)
+          echo "Gefunden: $ZIP"
+          unzip -o "$ZIP" -d src
+          ls -la src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
